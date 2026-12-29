@@ -81,11 +81,16 @@ business-finder/
 ├── .gitignore
 ├── export_db.py                  # SQLite -> CSV exporter (all / contactable / summary)
 ├── GOOGLE_PLACES_COMPLIANCE.md   # Google Places API usage compliance notes
-├── phase_reports/                # All phase implementation reports (PHASE1..PHASE230)
+├── phase_reports/                # All phase implementation reports (PHASE1..PHASE2331)
 │   ├── PHASE1_REPORT.md          # Phase 1 implementation report
 │   ├── PHASE2_REPORT.md          # Phase 2 multi-source discovery report
 │   ├── PHASE21_REPORT.md ...     # Phase 2.1+ detailed reports
-│   └── PHASE230_REPORT.md        # Phase 2.3.0 prospect ranking report
+│   ├── PHASE230_REPORT.md        # Phase 2.3.0 prospect ranking report
+│   ├── phase231/                 # Phase 2.3.1 calibrated opportunity rankings
+│   ├── phase232/                 # Phase 2.3.2 quality corrections & client shortlist
+│   ├── phase233/                 # Phase 2.3.3 classification & duplicate resolution
+│   ├── phase2331/                # Phase 2.3.3.1 final qualified prospects
+│   └── phase30/                  # Phase 3.0 outreach kit & first-contact priorities
 ├── phase_reports/full_prospect_rankings.csv   # Full prospect ranking (all 2,263 businesses)
 ├── phase_reports/full_prospect_top100.csv     # Top 100 prospects by opportunity score
 ├── phase_reports/full_prospect_rankings_summary.csv  # Ranking summary statistics
@@ -140,12 +145,18 @@ OpenStreetMap / Overpass requires no key. API-key sources are skipped automatica
 Detailed phase-by-phase implementation reports are in `phase_reports/`:
 - `phase_reports/PHASE1_REPORT.md` — Discovery pipeline
 - `phase_reports/PHASE2_REPORT.md` — Multi-source discovery (incl. the verified OSM run: 67 real records)
-- `phase_reports/PHASE21_REPORT.md` ... `PHASE230_REPORT.md` — Opportunity scoring, digital presence, Overture import, locality classification, verification workflow, and prospect ranking
+- `phase_reports/PHASE21_REPORT.md` ... `PHASE2331_REPORT.md` — Opportunity scoring, digital presence, Overture import, locality classification, verification workflow, prospect ranking, calibration, quality corrections, classification & duplicate resolution, and final qualified prospects
 
 Prospect ranking CSVs:
 - `phase_reports/full_prospect_rankings.csv` — Full ranking of all 2,263 businesses by total opportunity score
 - `phase_reports/full_prospect_top100.csv` — Top 100 prospects
 - `phase_reports/full_prospect_rankings_summary.csv` — Summary statistics for the ranking
+
+Outreach materials (`phase_reports/phase30/`):
+- `first_contact_priority.md` — Prioritized first-contact list
+- `outreach_kit.md` / `outreach_kit.txt` — Outreach messaging kit
+- `prospect_service_offers.csv` — Service offers per prospect
+- `five_business_names.txt` / `five_business_names_with_address.txt` — Top five first-client targets
 
 ## License / ethics
 
