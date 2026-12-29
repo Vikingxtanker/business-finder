@@ -81,9 +81,14 @@ business-finder/
 ├── .gitignore
 ├── export_db.py                  # SQLite -> CSV exporter (all / contactable / summary)
 ├── GOOGLE_PLACES_COMPLIANCE.md   # Google Places API usage compliance notes
-├── PHASE1_REPORT.md              # Phase 1 implementation report
-├── PHASE2_REPORT.md              # Phase 2 multi-source discovery report
-├── PHASE21_REPORT.md ...         # Phase 2.1+ detailed reports
+├── phase_reports/                # All phase implementation reports (PHASE1..PHASE230)
+│   ├── PHASE1_REPORT.md          # Phase 1 implementation report
+│   ├── PHASE2_REPORT.md          # Phase 2 multi-source discovery report
+│   ├── PHASE21_REPORT.md ...     # Phase 2.1+ detailed reports
+│   └── PHASE230_REPORT.md        # Phase 2.3.0 prospect ranking report
+├── phase_reports/full_prospect_rankings.csv   # Full prospect ranking (all 2,263 businesses)
+├── phase_reports/full_prospect_top100.csv     # Top 100 prospects by opportunity score
+├── phase_reports/full_prospect_rankings_summary.csv  # Ranking summary statistics
 ├── business_finder/
 │   ├── __init__.py
 │   ├── main.py                   # CLI orchestrator (discovery + PBF + reporting)
@@ -132,10 +137,15 @@ OpenStreetMap / Overpass requires no key. API-key sources are skipped automatica
 
 ## Reports
 
-Detailed phase-by-phase implementation reports are included in the repository root:
-- `PHASE1_REPORT.md` — Discovery pipeline
-- `PHASE2_REPORT.md` — Multi-source discovery (incl. the verified OSM run: 67 real records)
-- `PHASE21_REPORT.md` ... `PHASE229_REPORT.md` — Opportunity scoring, digital presence, Overture import, locality classification, verification workflow
+Detailed phase-by-phase implementation reports are in `phase_reports/`:
+- `phase_reports/PHASE1_REPORT.md` — Discovery pipeline
+- `phase_reports/PHASE2_REPORT.md` — Multi-source discovery (incl. the verified OSM run: 67 real records)
+- `phase_reports/PHASE21_REPORT.md` ... `PHASE230_REPORT.md` — Opportunity scoring, digital presence, Overture import, locality classification, verification workflow, and prospect ranking
+
+Prospect ranking CSVs:
+- `phase_reports/full_prospect_rankings.csv` — Full ranking of all 2,263 businesses by total opportunity score
+- `phase_reports/full_prospect_top100.csv` — Top 100 prospects
+- `phase_reports/full_prospect_rankings_summary.csv` — Summary statistics for the ranking
 
 ## License / ethics
 
