@@ -82,8 +82,8 @@ class TestGooglePlacesSource(unittest.TestCase):
         self.assertEqual(rec.source_name, "Google Places")
         self.assertEqual(rec.raw_data["provider"], "Google Places")
         self.assertEqual(rec.raw_data["place_id"], "ChIJabc123")
-        self.assertEqual(rec.dedup_key(),
-                         "cafe mocha|123 main st, aundh, pune|02012345678")
+        # With source_record_id set, dedup_key is source_name:source_record_id.
+        self.assertEqual(rec.dedup_key(), "Google Places:ChIJabc123")
 
     @patch("business_finder.discovery.urllib.request.urlopen")
     def test_unavailable_without_key(self, mock_urlopen):

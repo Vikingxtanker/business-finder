@@ -79,8 +79,11 @@ class GooglePlacesConfig:
     api_key: Optional[str] = None
     enabled: bool = False
     base_url: str = "https://places.googleapis.com/v1/places"
-    text_search_path: str = "/searchText"
-    nearby_search_path: str = "/searchNearby"
+    # Places API (New) uses colon-prefixed custom method paths:
+    #   POST https://places.googleapis.com/v1/places:searchText
+    #   POST https://places.googleapis.com/v1/places:searchNearby
+    text_search_path: str = ":searchText"
+    nearby_search_path: str = ":searchNearby"
     radius_meters: int = 2000
     max_results_per_query: int = 20
     max_daily_requests: int = 50            # spending/request guard

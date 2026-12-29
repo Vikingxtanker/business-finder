@@ -388,6 +388,10 @@ class GooglePlacesSource(BaseProvider):
             logger.warning("[Google Places] Daily request limit reached (%d)",
                            self.api.max_daily_requests)
             return False
+        if self.api.cost_estimate_usd >= self.api.max_daily_cost_usd:
+            logger.warning("[Google Places] Daily cost limit reached ($%.2f)",
+                           self.api.max_daily_cost_usd)
+            return False
         return True
 
     def _headers(self) -> Dict[str, str]:
@@ -403,7 +407,21 @@ class GooglePlacesSource(BaseProvider):
         result = self._fetch_json(url, headers=self._headers(), data=data, method="POST")
         if isinstance(result, dict):
             self.api.requests_made_today += 1
+            # Places API (New): Text/Nearby Search with Basic+Contact fields.
+            # Estimate per-call cost and track against the daily spending guard.
+            self.api.cost_estimate_usd += self._estimate_call_cost_usd()
         return result
+
+    @staticmethod
+    def _estimate_call_cost_usd() -> float:
+        """Estimated cost per Places API (New) Text/Nearby Search call.
+
+        Places API (New) bills per SKU (Basic / Contact / Atmosphere). The
+        default field mask requests Basic + Contact data types only, so we use
+        the Contact SKU rate as a conservative estimate. Actual billing is
+        controlled by Google Cloud; this is only a local guardrail.
+        """
+        return 0.005  # USD per call (~$5.00 per 1,000 calls)
 
     def discover(self, locality: str, category: str) -> List[BusinessRecord]:
         records: List[BusinessRecord] = []
@@ -436,7 +454,11 @@ class GooglePlacesSource(BaseProvider):
             while True:
                 if page_token:
                     body["pageToken"] = page_token
-                result = self._post("/searchNearby" if coords else "/searchText", body)
+                result = self._post(
+                    self.api.nearby_search_path if coords
+                    else self.api.text_search_path,
+                    body,
+                )
                 if not result or not isinstance(result, dict):
                     break
 
@@ -457,6 +479,67 @@ class GooglePlacesSource(BaseProvider):
         logger.info("[Google Places] Discovered %d records for %s / %s",
                     len(records), locality, category)
         return records
+
+    def search_page(
+        self,
+        locality: str,
+        category: str,
+        page_token: Optional[str] = None,
+    ) -> tuple[List[BusinessRecord], Optional[str]]:
+        """Fetch a single page of Places API (New) results.
+
+        Returns ``(records, next_page_token)``. ``next_page_token`` is ``None``
+        when there are no more pages or when the source is unavailable.
+
+        Iterates through the category's mapped Google types until a page of
+        results is returned or all types are exhausted.
+
+        This method does not persist anything to SQLite or CSV; results exist
+        only in memory for the live session.
+        """
+        records: List[BusinessRecord] = []
+        if not self.is_available():
+            logger.info("[Google Places] Not available for %s / %s", locality, category)
+            return records, None
+
+        coords = LOCALITY_COORDINATES.get(locality)
+        types = CATEGORY_GOOGLE_TYPES.get(category, ["store"])
+        max_results = min(self.api.max_results_per_query, 20)
+
+        for gtype in types:
+            body: dict = {
+                "maxResultCount": max_results,
+                "includedTypes": [gtype],
+            }
+            if coords:
+                body["locationRestriction"] = {
+                    "circle": {
+                        "center": {"latitude": coords[0], "longitude": coords[1]},
+                        "radius": float(self.api.radius_meters),
+                    }
+                }
+            else:
+                body["textQuery"] = f"{category} in {locality}, {self.config.city}"
+
+            if page_token:
+                body["pageToken"] = page_token
+
+            path = self.api.nearby_search_path if coords else self.api.text_search_path
+            result = self._post(path, body)
+            if not result or not isinstance(result, dict):
+                continue  # try the next type
+
+            places = result.get("places", []) or []
+            for p in places:
+                rec = self._place_to_record(p, locality, category)
+                if rec:
+                    records.append(rec)
+
+            next_page_token = result.get("nextPageToken")
+            return records, next_page_token
+
+        # All types exhausted without a successful response.
+        return records, None
 
     def _place_to_record(
         self, place: dict, locality: str, category: str
@@ -488,6 +571,7 @@ class GooglePlacesSource(BaseProvider):
             description=None,
             source_url=f"https://maps.google.com/?cid={place_id}" if place_id else None,
             source_name=self.name,
+            source_record_id=place_id,
             category_confidence="high",
             locality_confidence="high" if address else "medium",
             raw_data={
