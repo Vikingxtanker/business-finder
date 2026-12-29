@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import re
 import time
 import urllib.error
@@ -36,8 +37,10 @@ from .config import (
     AppConfig,
     CATEGORY_GOOGLE_TYPES,
     CATEGORY_OSM_TAGS,
+    DEFAULT_SEARCH_RADIUS_METERS,
     LOCALITY_CENTER_POINTS,
     LOCALITY_COORDINATES,
+    MAX_SEARCH_RADIUS_METERS,
     ScrapePolicy,
 )
 from .models import BusinessRecord
@@ -283,6 +286,44 @@ def _absolute_url(base_url: str, href: Optional[str]) -> Optional[str]:
     return href
 
 
+def haversine_distance_meters(
+    lat1: float, lon1: float, lat2: float, lon2: float
+) -> float:
+    """Great-circle distance between two points on Earth in metres.
+
+    Uses the haversine formula with Earth's mean radius of 6,371 km.
+    """
+    R = 6_371_000.0  # Earth radius in metres
+    phi1 = math.radians(lat1)
+    phi2 = math.radians(lat2)
+    d_phi = math.radians(lat2 - lat1)
+    d_lambda = math.radians(lon2 - lon1)
+
+    a = (
+        math.sin(d_phi / 2) ** 2
+        + math.cos(phi1) * math.cos(phi2) * math.sin(d_lambda / 2) ** 2
+    )
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+    return R * c
+
+
+def validate_radius(radius_meters: Optional[int]) -> float:
+    """Validate and normalise a search radius.
+
+    Returns the radius as a float in metres. Raises ValueError if the
+    radius is outside the Places API (New) allowed range (1–50,000 m).
+    """
+    if radius_meters is None:
+        return float(DEFAULT_SEARCH_RADIUS_METERS)
+    radius = float(radius_meters)
+    if radius < 1 or radius > MAX_SEARCH_RADIUS_METERS:
+        raise ValueError(
+            f"radius_meters must be between 1 and {MAX_SEARCH_RADIUS_METERS}, "
+            f"got {radius}"
+        )
+    return radius
+
+
 # ===========================================================================
 # Base provider interface (additive - Phase 2)
 #
@@ -424,6 +465,12 @@ class GooglePlacesSource(BaseProvider):
         return 0.005  # USD per call (~$5.00 per 1,000 calls)
 
     def discover(self, locality: str, category: str) -> List[BusinessRecord]:
+        """Discover businesses for one locality/category pair.
+
+        Uses the unified DEFAULT_SEARCH_RADIUS_METERS so bulk discovery and
+        live search behave consistently. Searches all configured Google types
+        for the category and deduplicates results by Place ID.
+        """
         records: List[BusinessRecord] = []
         if not self.is_available():
             logger.info("[Google Places] Not available for %s / %s", locality, category)
@@ -432,6 +479,8 @@ class GooglePlacesSource(BaseProvider):
         coords = LOCALITY_COORDINATES.get(locality)
         types = CATEGORY_GOOGLE_TYPES.get(category, ["store"])
         max_results = min(self.api.max_results_per_query, 20)
+        radius = validate_radius(self.api.radius_meters)
+        seen_place_ids: set[str] = set()
 
         for gtype in types:
             if len(records) >= self.policy.max_records_per_run:
@@ -444,7 +493,7 @@ class GooglePlacesSource(BaseProvider):
                 body["locationRestriction"] = {
                     "circle": {
                         "center": {"latitude": coords[0], "longitude": coords[1]},
-                        "radius": float(self.api.radius_meters),
+                        "radius": radius,
                     }
                 }
             else:
@@ -464,8 +513,13 @@ class GooglePlacesSource(BaseProvider):
 
                 places = result.get("places", []) or []
                 for p in places:
-                    rec = self._place_to_record(p, locality, category)
-                    if rec:
+                    rec = self._place_to_record(
+                        p, locality, category,
+                        centre_coords=coords,
+                        request_radius_meters=radius,
+                    )
+                    if rec and rec.raw_data.get("place_id") not in seen_place_ids:
+                        seen_place_ids.add(rec.raw_data["place_id"])
                         records.append(rec)
                     if len(records) >= self.policy.max_records_per_run:
                         break
@@ -492,16 +546,24 @@ class GooglePlacesSource(BaseProvider):
         Returns ``(records, next_page_token)``. ``next_page_token`` is ``None``
         when there are no more pages or when the source is unavailable.
 
-        Iterates through the category's mapped Google types until a page of
-        results is returned or all types are exhausted.
+        Searches all configured Google types for the category and deduplicates
+        results by Place ID. Each record is annotated with its geodesic
+        distance from the search centre and whether it falls inside the
+        requested radius.
 
-        ``radius_meters`` overrides the configured search radius. A smaller
-        radius improves locality precision by reducing overlap between
-        adjacent localities (e.g. Aundh vs Pimple Gurav vs Sangvi).
+        ``radius_meters`` overrides the configured search radius. Must be
+        between 1 and 50,000 metres (Places API (New) limit).
 
         This method does not persist anything to SQLite or CSV; results exist
         only in memory for the live session.
         """
+        try:
+            radius = validate_radius(radius_meters)
+        except ValueError as exc:
+            logger.error("[Google Places] Invalid radius for %s / %s: %s",
+                         locality, category, exc)
+            return [], None
+
         records: List[BusinessRecord] = []
         if not self.is_available():
             logger.info("[Google Places] Not available for %s / %s", locality, category)
@@ -510,7 +572,7 @@ class GooglePlacesSource(BaseProvider):
         coords = LOCALITY_COORDINATES.get(locality)
         types = CATEGORY_GOOGLE_TYPES.get(category, ["store"])
         max_results = min(self.api.max_results_per_query, 20)
-        radius = float(radius_meters or self.api.radius_meters)
+        seen_place_ids: set[str] = set()
 
         for gtype in types:
             body: dict = {
@@ -537,8 +599,13 @@ class GooglePlacesSource(BaseProvider):
 
             places = result.get("places", []) or []
             for p in places:
-                rec = self._place_to_record(p, locality, category)
-                if rec:
+                rec = self._place_to_record(
+                    p, locality, category,
+                    centre_coords=coords,
+                    request_radius_meters=radius,
+                )
+                if rec and rec.raw_data.get("place_id") not in seen_place_ids:
+                    seen_place_ids.add(rec.raw_data["place_id"])
                     records.append(rec)
 
             next_page_token = result.get("nextPageToken")
@@ -548,7 +615,12 @@ class GooglePlacesSource(BaseProvider):
         return records, None
 
     def _place_to_record(
-        self, place: dict, locality: str, category: str
+        self,
+        place: dict,
+        locality: str,
+        category: str,
+        centre_coords: Optional[Tuple[float, float]] = None,
+        request_radius_meters: Optional[float] = None,
     ) -> Optional[BusinessRecord]:
         name = place.get("displayName", {}).get("text") if isinstance(
             place.get("displayName"), dict
@@ -562,6 +634,17 @@ class GooglePlacesSource(BaseProvider):
         location = place.get("location") or {}
         place_id = place.get("id")
         types = place.get("types", []) or []
+
+        # --- Geographic enforcement: distance from search centre ---
+        distance_meters: Optional[float] = None
+        within_radius: Optional[bool] = None
+        if centre_coords and location.get("latitude") is not None and location.get("longitude") is not None:
+            distance_meters = haversine_distance_meters(
+                centre_coords[0], centre_coords[1],
+                float(location["latitude"]), float(location["longitude"]),
+            )
+            if request_radius_meters is not None:
+                within_radius = distance_meters <= request_radius_meters
 
         return BusinessRecord(
             name=_clean_text(name),
@@ -585,6 +668,9 @@ class GooglePlacesSource(BaseProvider):
                 "place_id": place_id,
                 "types": types,
                 "location": location,
+                "distance_from_centre_meters": distance_meters,
+                "within_requested_radius": within_radius,
+                "request_radius_meters": request_radius_meters,
                 "note": "Google Places data is subject to Google Maps/Places Terms of Service "
                         "and data-storage limits; do not republish without attribution.",
             },

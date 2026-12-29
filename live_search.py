@@ -18,12 +18,19 @@ the persistent prospect database.
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from typing import List, Optional, Tuple
 
-from business_finder.config import AppConfig, ScrapePolicy
-from business_finder.discovery import GooglePlacesSource
+from business_finder.config import (
+    AppConfig,
+    DEFAULT_SEARCH_RADIUS_METERS,
+    LOCALITY_COORDINATES,
+    ScrapePolicy,
+)
+from business_finder.discovery import (
+    GooglePlacesSource,
+    haversine_distance_meters,
+)
 
 # Google Maps / Places attribution notice (required by Google Maps/ToS).
 ATTRIBUTION_NOTICE = (
@@ -33,10 +40,9 @@ ATTRIBUTION_NOTICE = (
     "attribution."
 )
 
-# Default search radius for live search. Smaller than the 2000m default used
-# by the bulk discovery pipeline to reduce overlap between adjacent localities
-# (e.g. Aundh vs Pimple Gurav vs Sangvi are all within ~5 km of each other).
-DEFAULT_RADIUS_METERS = 800
+# Default search radius — unified with config.DEFAULT_SEARCH_RADIUS_METERS so
+# live search and bulk discovery behave consistently.
+DEFAULT_RADIUS_METERS = DEFAULT_SEARCH_RADIUS_METERS
 
 
 def validate_locality_address(
@@ -108,6 +114,39 @@ def classify_records(
     return in_locality, nearby_outside
 
 
+def classify_by_distance(
+    records: List,
+    centre_coords: Optional[Tuple[float, float]] = None,
+    request_radius_meters: Optional[float] = None,
+) -> Tuple[List, List]:
+    """Split records into 'within radius' and 'outside radius' lists.
+
+    Uses the geodesic distance returned by the Places API (via
+    ``haversine_distance_meters`` in discovery), not the address text.
+    Records with no location data are treated as outside radius.
+
+    Returns (within_radius_records, outside_radius_records).
+    Each record gains ``_distance_meters`` and ``_within_radius`` attributes.
+    """
+    within: List = []
+    outside: List = []
+
+    for rec in records:
+        raw = rec.raw_data or {}
+        distance = raw.get("distance_from_centre_meters")
+        within_flag = raw.get("within_requested_radius")
+
+        rec._distance_meters = distance
+        rec._within_radius = within_flag
+
+        if within_flag is True:
+            within.append(rec)
+        else:
+            outside.append(rec)
+
+    return within, outside
+
+
 def run_live_search(
     locality: str,
     category: str,
@@ -162,13 +201,21 @@ def run_live_search(
     # Cap results to the requested limit.
     records = records[:limit]
 
-    # Classify by locality accuracy.
+    # Classify by locality accuracy (address text match).
     in_locality, nearby_outside = classify_records(records, locality)
+
+    # Classify by geometric distance from search centre.
+    centre = LOCALITY_COORDINATES.get(locality)
+    within_radius, outside_radius = classify_by_distance(
+        records, centre_coords=centre, request_radius_meters=radius_meters
+    )
 
     return {
         "records": records,
         "in_locality": in_locality,
         "nearby_outside": nearby_outside,
+        "within_radius": within_radius,
+        "outside_radius": outside_radius,
         "next_page_token": next_page_token,
         "locality": locality,
         "category": category,
@@ -176,6 +223,8 @@ def run_live_search(
         "count": len(records),
         "in_locality_count": len(in_locality),
         "nearby_outside_count": len(nearby_outside),
+        "within_radius_count": len(within_radius),
+        "outside_radius_count": len(outside_radius),
         "radius_meters": radius_meters,
     }
 
@@ -197,13 +246,28 @@ def display_record(rec, index: int) -> None:
     print(f"    Source   : {rec.source_name}")
     if rec.source_url:
         print(f"    Maps URL : {rec.source_url}")
-    # Locality validation info.
+    # Geometric distance from search centre.
+    distance = getattr(rec, "_distance_meters", None)
+    within = getattr(rec, "_within_radius", None)
+    if distance is not None:
+        print(f"    Distance : {distance:.0f} m from search centre")
+        if within is True:
+            print(f"    Radius   : ✅ Inside requested radius")
+        elif within is False:
+            print(f"    Radius   : ⚠️  Outside requested radius")
+        else:
+            print(f"    Radius   : Unknown")
+    else:
+        print(f"    Distance : No location data returned")
+    # Locality text validation (separate from geometric check).
     match = getattr(rec, "_locality_match", None)
     reason = getattr(rec, "_locality_reason", None)
     if match is True:
-        print(f"    Locality : ✅ In '{rec.locality}' ({reason})")
+        print(f"    Text     : ✅ Address contains '{rec.locality}'")
+    elif match is False:
+        print(f"    Text     : ⚠️  Address does not confirm '{rec.locality}' ({reason})")
     else:
-        print(f"    Locality : ⚠️  Outside '{rec.locality}' ({reason})")
+        print(f"    Text     : Not checked")
     print()
 
 
@@ -211,12 +275,16 @@ def display_results(result: dict) -> None:
     """Print live results to the terminal with Google Places attribution.
 
     Results are shown in two sections:
-      1. "In Requested Locality" — addresses containing the requested locality
-      2. "Nearby / Outside Requested Locality" — addresses from other areas
+      1. "WITHIN REQUESTED RADIUS" — geodesic distance from search centre
+         is within the requested radius (geometric enforcement).
+      2. "OUTSIDE REQUESTED RADIUS" — geodesic distance exceeds the radius.
+
+    For each record, both geometric distance and address-text validation
+    are shown separately.
     """
     records: List = result["records"]
-    in_locality: List = result.get("in_locality", [])
-    nearby_outside: List = result.get("nearby_outside", [])
+    within_radius: List = result.get("within_radius", [])
+    outside_radius: List = result.get("outside_radius", [])
 
     print("\n" + "=" * 80)
     print("GOOGLE PLACES — LIVE BUSINESS DISCOVERY")
@@ -227,7 +295,7 @@ def display_results(result: dict) -> None:
     radius = result.get("radius_meters")
     print(f"Radius   : {radius} m" if radius else "Radius   : default")
     print(f"Results  : {result['count']} total "
-          f"({len(in_locality)} in locality, {len(nearby_outside)} nearby/outside)")
+          f"({len(within_radius)} within radius, {len(outside_radius)} outside radius)")
     if result.get("next_page_token"):
         print("More pages : Yes — use --page-token to fetch the next page")
     print("=" * 80 + "\n")
@@ -238,24 +306,24 @@ def display_results(result: dict) -> None:
             print(result["error_message"])
         return
 
-    # Section 1: In requested locality.
-    if in_locality:
+    # Section 1: Within requested radius (geometric enforcement).
+    if within_radius:
         print("-" * 80)
-        print(f"IN REQUESTED LOCALITY — {result['locality']} ({len(in_locality)})")
+        print(f"WITHIN REQUESTED RADIUS — {result['locality']} ({len(within_radius)})")
         print("-" * 80)
-        for i, rec in enumerate(in_locality, 1):
+        for i, rec in enumerate(within_radius, 1):
             display_record(rec, i)
 
-    # Section 2: Nearby / outside requested locality.
-    if nearby_outside:
+    # Section 2: Outside requested radius (geometric enforcement).
+    if outside_radius:
         print("-" * 80)
         print(
-            f"NEARBY / OUTSIDE REQUESTED LOCALITY — not in '{result['locality']}' "
-            f"({len(nearby_outside)})"
+            f"OUTSIDE REQUESTED RADIUS — beyond {radius} m from search centre "
+            f"({len(outside_radius)})"
         )
         print("-" * 80)
-        offset = len(in_locality)
-        for i, rec in enumerate(nearby_outside, offset + 1):
+        offset = len(within_radius)
+        for i, rec in enumerate(outside_radius, offset + 1):
             display_record(rec, i)
 
     print("-" * 80)

@@ -71,6 +71,13 @@ class ScrapePolicy:
 # API provider configuration (additive - Phase 2)
 # ---------------------------------------------------------------------------
 
+# Default search radius used by both live search and bulk discovery.
+# 800 m balances locality precision with result coverage for dense areas.
+DEFAULT_SEARCH_RADIUS_METERS: int = 800
+
+# Maximum radius permitted by the Places API (New) Nearby Search.
+MAX_SEARCH_RADIUS_METERS: int = 50000
+
 
 @dataclass
 class GooglePlacesConfig:
@@ -84,7 +91,7 @@ class GooglePlacesConfig:
     #   POST https://places.googleapis.com/v1/places:searchNearby
     text_search_path: str = ":searchText"
     nearby_search_path: str = ":searchNearby"
-    radius_meters: int = 2000
+    radius_meters: int = DEFAULT_SEARCH_RADIUS_METERS
     max_results_per_query: int = 20
     max_daily_requests: int = 50            # spending/request guard
     max_daily_cost_usd: float = 5.0         # spending guard (USD)
@@ -195,11 +202,22 @@ class AppConfig:
 # Locality coordinates (approximate, for radius-based searches).
 # These are centre-points; radius searches are approximate and should be
 # verified against the actual area of interest.
+#
+# Coordinate verification notes (Phase 2.4.3):
+#   * Previous coordinates were significantly offset north/east of the actual
+#     localities, causing searches to return businesses from Bhosari/MIDC and
+#     Pimpri Colony instead of the requested residential localities.
+#   * Proposed coordinates are based on OpenStreetMap place nodes and general
+#     geographic knowledge of the Pimpri-Chinchwad / Pune area. They are
+#     reference points, not confirmed administrative boundaries.
+#   * Sangvi has ambiguity between Old Sangvi (near Pimple Gurav/Dapodi) and
+#     Sangvi proper (closer to Aundh). The coordinate below targets Sangvi
+#     proper; Old Sangvi results may still appear due to proximity.
 LOCALITY_COORDINATES: dict[str, Tuple[float, float]] = {
-    "Pimple Gurav": (18.6313, 73.8307),
-    "Pimple Saudagar": (18.6123, 73.8078),
+    "Pimple Gurav": (18.5893, 73.8128),
+    "Pimple Saudagar": (18.5980, 73.7980),
     "Sangvi": (18.5936, 73.8283),
-    "Dapodi": (18.6167, 73.8333),
+    "Dapodi": (18.5788, 73.8263),
     "Aundh": (18.5682, 73.8106),
 }
 
@@ -207,43 +225,43 @@ LOCALITY_COORDINATES: dict[str, Tuple[float, float]] = {
 # locality boundaries. The first point is the primary centre; additional
 # points are spaced ~500-800m apart to cover the wider locality area without
 # excessive overlap between neighbouring localities. Radius searches are run
-# from each point; results are deduplicated by (name, address, phone).
+# from each point; results are deduplicated by Place ID.
 # Offsets are in degrees latitude/longitude (~0.005 deg ≈ 550 m at this latitude).
 LOCALITY_CENTER_POINTS: dict[str, List[Tuple[float, float]]] = {
     "Pimple Gurav": [
-        (18.6313, 73.8307),   # centre
-        (18.6370, 73.8307),   # north
-        (18.6255, 73.8307),   # south
-        (18.6313, 73.8370),   # east
-        (18.6313, 73.8245),   # west
+        (18.5893, 73.8128),   # centre (corrected Phase 2.4.3)
+        (18.5950, 73.8128),   # north (~600 m)
+        (18.5835, 73.8128),   # south (~600 m)
+        (18.5893, 73.8190),   # east (~600 m)
+        (18.5893, 73.8065),   # west (~600 m)
     ],
     "Pimple Saudagar": [
-        (18.6123, 73.8078),   # centre
-        (18.6180, 73.8078),   # north
-        (18.6065, 73.8078),   # south
-        (18.6123, 73.8140),   # east
-        (18.6123, 73.8015),   # west
+        (18.5980, 73.7980),   # centre (corrected Phase 2.4.3)
+        (18.6040, 73.7980),   # north (~600 m)
+        (18.5920, 73.7980),   # south (~600 m)
+        (18.5980, 73.8045),   # east (~600 m)
+        (18.5980, 73.7915),   # west (~600 m)
     ],
     "Sangvi": [
         (18.5936, 73.8283),   # centre
-        (18.5995, 73.8283),   # north
-        (18.5875, 73.8283),   # south
-        (18.5936, 73.8345),   # east
-        (18.5936, 73.8220),   # west
+        (18.5995, 73.8283),   # north (~600 m)
+        (18.5875, 73.8283),   # south (~600 m)
+        (18.5936, 73.8345),   # east (~600 m)
+        (18.5936, 73.8220),   # west (~600 m)
     ],
     "Dapodi": [
-        (18.6167, 73.8333),   # centre
-        (18.6225, 73.8333),   # north
-        (18.6110, 73.8333),   # south
-        (18.6167, 73.8395),   # east
-        (18.6167, 73.8270),   # west
+        (18.5788, 73.8263),   # centre (corrected Phase 2.4.3)
+        (18.5845, 73.8263),   # north (~600 m)
+        (18.5730, 73.8263),   # south (~600 m)
+        (18.5788, 73.8325),   # east (~600 m)
+        (18.5788, 73.8200),   # west (~600 m)
     ],
     "Aundh": [
         (18.5682, 73.8106),   # centre
-        (18.5740, 73.8106),   # north
-        (18.5625, 73.8106),   # south
-        (18.5682, 73.8170),   # east
-        (18.5682, 73.8040),   # west
+        (18.5740, 73.8106),   # north (~600 m)
+        (18.5625, 73.8106),   # south (~600 m)
+        (18.5682, 73.8170),   # east (~600 m)
+        (18.5682, 73.8040),   # west (~600 m)
     ],
 }
 
