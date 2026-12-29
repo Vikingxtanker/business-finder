@@ -485,6 +485,7 @@ class GooglePlacesSource(BaseProvider):
         locality: str,
         category: str,
         page_token: Optional[str] = None,
+        radius_meters: Optional[int] = None,
     ) -> tuple[List[BusinessRecord], Optional[str]]:
         """Fetch a single page of Places API (New) results.
 
@@ -493,6 +494,10 @@ class GooglePlacesSource(BaseProvider):
 
         Iterates through the category's mapped Google types until a page of
         results is returned or all types are exhausted.
+
+        ``radius_meters`` overrides the configured search radius. A smaller
+        radius improves locality precision by reducing overlap between
+        adjacent localities (e.g. Aundh vs Pimple Gurav vs Sangvi).
 
         This method does not persist anything to SQLite or CSV; results exist
         only in memory for the live session.
@@ -505,6 +510,7 @@ class GooglePlacesSource(BaseProvider):
         coords = LOCALITY_COORDINATES.get(locality)
         types = CATEGORY_GOOGLE_TYPES.get(category, ["store"])
         max_results = min(self.api.max_results_per_query, 20)
+        radius = float(radius_meters or self.api.radius_meters)
 
         for gtype in types:
             body: dict = {
@@ -515,7 +521,7 @@ class GooglePlacesSource(BaseProvider):
                 body["locationRestriction"] = {
                     "circle": {
                         "center": {"latitude": coords[0], "longitude": coords[1]},
-                        "radius": float(self.api.radius_meters),
+                        "radius": radius,
                     }
                 }
             else:
