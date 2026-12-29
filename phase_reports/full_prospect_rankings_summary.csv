@@ -1,0 +1,38 @@
+section,metric,value,pct
+overview,Total businesses ranked,2263,
+overview,Unique business IDs (overture_gers_id),2263,
+overview,Contactable businesses,2238,
+overview,Businesses with no listed contact channel,25,
+overview,Previously ranked in top-100,100,
+overview,Overall score min / max / mean / median,19.89 / 93.25 / 63.44 / 65.40,
+priority_distribution,Priority A,616,27.22
+priority_distribution,Priority B,1010,44.63
+priority_distribution,Priority C,637,28.15
+score_band_distribution,Score 0-24,47,2.08
+score_band_distribution,Score 25-49,211,9.32
+score_band_distribution,Score 50-64,802,35.44
+score_band_distribution,Score 65-74,489,21.61
+score_band_distribution,Score 75-100,616,27.22
+top100_locality,Distinct localities in top 100,5,
+top100_locality,Aundh,43,43.0
+top100_locality,Pimple Saudagar,30,30.0
+top100_locality,Pimple Gurav,13,13.0
+top100_locality,Sangvi,9,9.0
+top100_locality,Dapodi,5,5.0
+top100_category,Distinct categories in top 100,10,
+top100_category,Unmapped,58,58.0
+top100_category,Clothing stores,13,13.0
+top100_category,Restaurants and cafes,7,7.0
+top100_category,Electronics shops,5,5.0
+top100_category,Salons and beauty parlours,4,4.0
+top100_category,Real estate agencies,4,4.0
+top100_category,Grocery stores,3,3.0
+top100_category,Professional services,2,2.0
+top100_category,Hardware stores,2,2.0
+top100_category,Gyms,2,2.0
+top100_service,Distinct primary services in top 100,1,
+top100_service,Website development,100,100.0
+comparison_previous_top100,Previous top-100 businesses retained in new top 100,4,
+comparison_previous_top100,New entrants to top 100,96,
+comparison_previous_top100,Previous top-100 businesses that dropped out,96,
+comparison_previous_top100,Dropped businesses,"Aakash Consultants; Abra Sales; Advance Precitech; Amba Bhavani Temple; Anmol Adhesives; Anna Saheb Magar Swimming Pool; Anucool Industrial Aids Private Limited; Apollo Tyres - Balaji Tyres; Arora Refractories Pvt. Ltd.; Axis Bank; Axis Bank; Axis Bank ATM; Axis Proxima; BAYA Computers; Baba Govindram Jhulelal Mandir; Bharati Box Manufacturing; Brahma Kumaris, Mukund Nagar, Pune; Brihans Industries; Busch Vacuum Solutions; Chemitech Enterprises; Crown Rubber Products; Durga Nashta House; Duroflex; Eleconsolution; Elscint Automation; Elscint Automation Private Limited; Engineering Cluster Pune (SPV) Sukhakarta General Engineering Cluster Private Limited; FabHotel Pancharatna Regency - Hotel , Pune; FabHotel Rudra Residency - Hotel in Pimpri-Chinchwad; Ghanshyam Enterprise; Golden Steel Corporation; Gurunanak Transmissions Private Limited; HDFC ERGO Insurance Agent: Shaikh Abrar Miras; HPCL Plant; Hindustan Petroleum Corporation Limited; Home Cleaning Services; ICICI Bank; Imperial Auctions; Indian Laser Technik ; Innovative Solution; Innovative Solutions India; Irrigation Research Division Pune; JK Tyre Steel Wheels, Balaji Tyres; Jayshree Jewellers; Jyoti English High School; Kromatech Tools; Kuber Auto Pressing; M/s Smith International - Cutting Tools, Hand Tools and Abrasives Dealer and Suppliers; MG Motor; Math Tuition Classes Cuemath; Mayur Panorama; Morris Garages India; Moxie Supply Private Limited; NDT Metal Solutions Laboratory Private Limited; Neelkamal Precision Works; Nehru Nagar Jyoti High School; Onyx Technology; PSR Toolings; Phoenix Microsystems; Pradhanmantri Bharatiya Jan Aushadhi Kendra Bhosari; Prostick Adhesive Tapes; Pune Polymer House; Punjab National Bank; Punjab National Bank - CDM; Raj Gauri Engineering Pvt. Ltd.; Rays Pune - Metallurgy & Metrology; Rishab Industries; Robu.in; Rohan Motors; Rooplaxmi Electricals; S Mahipal Steel; SA Motors; Sahas Auto Components Pvt. Ltd.; Sehgal Wheels Pvt. Ltd.; Sharayu Toyota; Shree Datta Mandir; Shree Kuber Ganpati Mandir; Singh Kebab; Spark Enterprises; State Bank Of India ATM; Sunita Ladies Beauty Parlour; Surya Fire Safety Enterprises; TERI Project Office, MCCIA bhosari; Townhouse OAK Rudra Residency Near Sant Tukaram Nagar Metro Station; Treebo Riwaayat Regency; Tuffcraft Limpet Works OPC PVT. LTD.; Utech Computer; Waghole Engineering Projects; Wisdom Edutech; Yash Enterprises; Yashwant Nagar; Yog Electro Process Private Limited; Yokohama Club Network - Chandrika Enterprises, Pimpri Colony; Zbotic.in; Zeus Numerix Private Limited; Zunzunwala dental clinic",
