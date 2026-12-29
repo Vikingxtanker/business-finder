@@ -1,0 +1,101 @@
+source_record_id,name,locality,score_total,in_verification_db,researched,identity_verified,address_verified,contact_verified,operating_status_verified,website_verified,all_five_checks_complete,can_be_fully_verified,displayed_status,status,evidence_count
+overture:5b619540-d802-430f-a7ca-8d1fe96c02d5,AM's Fitness,Aundh,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:a026eeef-1fc4-4a93-9292-bdbbd6bb7e8f,Air Wellness & Fitness Studio,Aundh,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:6aaba719-98d0-4113-97fb-ba4197f831b2,Anil Digital Photo Studio,Pimple Saudagar,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:cd56ba2c-bf7c-4639-9410-9f54dd364d29,Blitz Athletics,Aundh,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:92f64519-8590-40f2-8ca3-b911c4c74f50,Castrol Service - Trishul Service Station Pvt Ltd,Dapodi,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:344421f6-f125-41f9-826d-9aadd2690773,Castrol Service -SN Motors,Aundh,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:05c266bb-2349-4be7-8ebb-cb1d81654e61,Chirag House of Furniture,Pimple Saudagar,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:eddf8616-882b-4d6e-bc0f-2d32a4398892,Crystal Lifestyles Pune,Aundh,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:ea1cba10-848d-47c8-9a7f-71d57f706596,Deshmukh Electricals,Pimple Saudagar,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:644e65da-46d7-492b-aabf-4b818781b1a9,Display Doctor,Pimple Saudagar,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:58a91338-ec77-48d7-a725-0dd2edc2e6b1,Fronius India,Pimple Gurav,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:9c03cdaa-4136-4cb4-badf-147249734769,HBOK Salon and Academy,Aundh,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:10268e88-2d48-40d7-a0ba-a1a3ac843ec4,Habib International Hair and Beauty,Aundh,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:e860d485-0cd7-49ad-beac-7a3fa566b8b2,Hbok Salon Pune,Aundh,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:122f75b7-f717-458c-a031-6c7d710f0b98,House Of Bumble Salon,Aundh,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:0949ee23-7145-496d-ad2d-3487cb7fafb1,Kapil Opticians,Pimple Saudagar,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:f7318e53-e9f5-42c2-bd6b-62aff45df3b6,Kismat Machinery Sales,Pimple Gurav,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:15801547-a1a0-40d2-8414-17f449a8c164,Labhika Photo,Pimple Saudagar,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,2
+overture:a27af670-f212-4009-9f98-8a810a9d78d3,LakmesalonAundh,Aundh,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:5cbf9ed7-42fc-496c-a35b-8e8303f00f8d,"Metro Mobile, Samsung Smartcafe, Aundh",Aundh,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:b5d80a21-022f-43bc-a659-ec698ee6d875,Sangani Switchgears,Pimple Gurav,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:0f78ee04-998c-4dfc-9472-6b987c6020e5,Shiv World Travel,Pimple Saudagar,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:eeec2c05-e35d-4774-a650-4e48678a9d33,Shree Sai Printing Press,Aundh,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:2bdf55d0-866b-4cdf-a31c-cfea109d01f3,Skyleaf Associates,Sangvi,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:93d85870-05d0-4ec4-892e-37b84ecb9fa4,Sreelaxmi Machine Tools & Gear,Dapodi,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:4b12bab0-5328-4c55-9be4-a023a9428914,Swaraj Enterprises Kitchen & Home Décor,Pimple Gurav,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:1f83bb1a-2bb5-43b9-9f92-e0932f717a0a,Vijay Sales,Pimple Gurav,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:a8293dcc-a2e8-4996-b25e-36d35a865de3,Zunzunwala dental clinic,Pimple Gurav,90.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:eb61b737-e5a8-4dc4-a5ff-e4a4246860b2,Dr. Babasaheb Ambedkar College,Aundh,88.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:ec60f437-e7d3-47c9-912e-10121de0cfee,Sportive Cricket Academy Aundh,Aundh,88.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:58198e57-6e3c-4c9e-8698-5745a2d4ee8b,Anant Photo Studio and Xerox,Aundh,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:ed22cb56-1625-4d17-847f-e6cf74735f71,Barbeque Nation,Aundh,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:8d32e177-bd44-4ae3-9d2c-4734120890cd,FIS Solutions,Aundh,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:8b6a25b9-8376-401a-89db-7e957d01652a,FabHotel Pancharatna Regency,Pimple Gurav,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,2
+overture:bce90727-9ffa-46f6-b2cd-367071bc7d70,Gamers Inc,Aundh,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:0c08319c-6d70-40da-b7c2-fabc63aa0160,Hotel Gokul,Dapodi,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,2
+overture:567174da-11e0-4ea4-8370-5df07d541435,Hotel Vrunda,Pimple Gurav,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:0a1cbd6f-f0a0-4a65-9498-c4ce68a4631c,Indie Fine Dine,Aundh,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:37ca6e21-92c8-43a6-b988-d33da85294ae,Ishanya Restaurant and Bar,Dapodi,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:baf4e086-823e-416c-afe7-4b79cf4feff9,Rahul Restaurant and Bar,Aundh,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:a3c339ba-806d-431a-a08d-fab8ea827cce,Shree Sai Enterprises,Pimple Gurav,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:34073b6d-c340-4a96-9c1e-2c2dd3c70b13,Spice Magic Restaurant,Sangvi,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:dbd5993a-2cf2-433a-a4ae-92fc75c78277,West Avenue,Aundh,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:6dea0f08-1ce9-4d5d-9ec0-5f84e362bb29,morya Misal house aundh,Aundh,87.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:9d9474e0-1120-4ea8-88c4-b5e2f7cd6ef3,24K Looks,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:1afd336e-5110-4973-b933-786ab6897e65,24k Look's by Nandini Salon and education center,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:a6b947b3-e488-4302-b806-202aa1319bc9,A.K Agencies,Pimple Gurav,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:c88a8e8d-a321-456a-8a76-8063357942fb,AL MIR Rubber Mall,Pimple Gurav,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:1e49e3ec-a4df-4967-bdd3-a65ed2cec5bc,Aashiesh Mobility,Pimple Saudagar,85.0,Y,N,N,N,N,N,N,N,N,not_reviewed,not_reviewed,0
+overture:7a667adc-641b-436f-9f6f-a4a608e74391,Acme Dental Lounge,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:8fb55c7f-5b6b-4b2c-82d9-41d669e0b52c,Aerocircle Automation Pvt Ltd,Pimple Gurav,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:95bfcd4b-2cee-46b0-a6bf-083cec3163f6,Aerocircle Automation Pvt Ltd,Dapodi,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:7f367ab8-979c-4a7f-8956-8b6984f39050,Amrut Hospital,Pimple Saudagar,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:e06b6f9f-71e4-4314-8b29-73af7d7e33c3,Archana funritures & Interior,Pimple Saudagar,85.0,Y,N,N,N,N,N,N,N,N,not_reviewed,not_reviewed,0
+overture:e8257301-27a3-4756-a54d-13a04891bf16,Asmita Engineering Equipments,Pimple Gurav,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:cc93141f-8578-4391-b608-6aa9633ca803,Ayushri Multispeciality Hospital,Pimple Saudagar,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:b242877f-230e-4298-938e-bbeb2a102d25,BAYA Computers,Pimple Gurav,85.0,Y,N,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:3b0b6fd6-7165-4c3f-bcf0-8de8e06857f1,Balaji Garage,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:83065dc9-c5e2-4502-ae04-dcc5df0d8aa8,Balaji Motors,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:31ec555a-08f6-40f8-947a-103f6166fcb1,Beauty and Glam,Pimple Saudagar,85.0,Y,N,N,N,N,N,N,N,N,not_reviewed,not_reviewed,0
+overture:de3280e1-fce5-49e9-b602-986fc48ab2fa,Braks Interio,Pimple Gurav,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:e203ee51-2de6-4177-b030-1ec2141b09ca,Chandrika Enterprises and Chandrika Car Care,Pimple Saudagar,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:cd3ed5fe-9979-4a26-a76d-d006d3a786ea,Convergys BPO,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:eb5da75b-c784-46ac-a1fa-1004b56712db,Dr Sulakshane Multispeciality clinic,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,2
+overture:a3f0e6bc-c43b-4c92-9477-dc66892c5871,Dr. Kalpana's Dental Clinic,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:86966f42-b7a5-4104-bc50-baf5758c9d8e,Earth Care Equipments Pvt. Ltd.,Pimple Gurav,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:740c4647-2ddd-48c6-97b0-8686f3dfcaa8,Ekdant Dental Clinic,Dapodi,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:b7256397-201b-4b9a-918a-36e21d0bdccc,Enrich Boutique,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:bfcce836-f603-4ded-aae2-105a7230b62f,Express auto service and spa,Pimple Gurav,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:2ba46d7d-8f20-4584-b531-5778c8b0839f,Fresh Glow Ladies Salon,Pimple Saudagar,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:1708fc99-8e4e-42d7-b69d-4ba4f3c1db98,Grace N Glow Creations,Pimple Saudagar,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:4ae960a0-10b4-48fa-b1d3-5a1265a6bdc3,Gurumahima Collection,Pimple Saudagar,85.0,Y,N,N,N,N,N,N,N,N,not_reviewed,not_reviewed,0
+overture:f9b32810-05aa-47b9-ae52-85962e98afa8,H&M,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:d24e0314-f79f-4651-9b18-b085dcb426d6,HP World Khodape Enterprises Laptop Sales & Services,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:58466adb-4817-4311-9063-982288d62b7a,Head To Toes Salon,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:b9e7535c-1bf9-4c9a-bb2c-c852bddb60d2,Insta Holiday Solutions Pvt. Ltd.,Sangvi,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:cdb99d12-f2ab-40f1-807e-34379b8c9a20,Juhi Makhija Couture,Pimple Saudagar,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:f0f8777c-ee03-4136-adad-bd13495294f2,Kirti Book Agency,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:50ce06bd-2184-4b14-934f-9416118614c0,Lakme Salon,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:9a430351-1ba8-4279-b2ac-69c463fd7836,M/S Samrat Automobiles - Hero MotoCorp,Sangvi,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:e5a69116-6d15-4833-b43a-c359daf4943f,MD Digital,Pimple Saudagar,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:b23808d5-8ed3-4149-94ae-3a6b6ea4e7cf,Metasis Equipments Pvt. Ltd.,Dapodi,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:4395d1f2-464d-404b-bf9c-8b979884132a,"Metro Mobile, Samsung Smartcafe, Aundh",Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:e5d642ff-530a-4e7c-9b48-520bbe562518,Micro Laser PVT LTD,Dapodi,85.0,Y,N,N,N,N,N,N,N,N,not_reviewed,not_reviewed,0
+overture:a58a9676-d86b-4e87-bfa1-348b4e2bcbda,Milkon Heavy Engineering Co.,Pimple Gurav,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:d6085ab1-3d63-45d3-80ed-6330c1ee6380,"Miraggio, Nexus Westend Mall, Aundh, Pune",Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:18e4df4d-2f7f-4db5-b3d8-076419d074c7,Mohan Tools and Hardware Stores,Dapodi,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:75245773-830f-4663-9a53-9c5a6978997d,Motion Fitness,Dapodi,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:0927cb93-53a6-4e5c-91bc-7ba609af1311,Netrika Opticals And Contact Lens Clinic,Pimple Gurav,85.0,Y,N,N,N,N,N,N,N,N,not_reviewed,not_reviewed,0
+overture:887ee5c5-dac0-42e5-a1e4-35cbb62a315f,New Pooja Jewellers,Pimple Gurav,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:1e034dfc-ed93-406c-bf38-e418e88ab8bf,New Ratna Paan Shop,Pimple Saudagar,85.0,Y,N,N,N,N,N,N,N,N,not_reviewed,not_reviewed,0
+overture:1a3c3273-8525-4eb5-bcda-2184f46384aa,Nidhi Electronics And Electricals,Dapodi,85.0,Y,N,N,N,N,N,N,N,N,not_reviewed,not_reviewed,0
+overture:648db7f8-2a66-407a-ba0b-8e36b4b5a7d2,North Interior Spaces,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:a6640988-0c81-4155-9a3d-e5ccc2f47628,ODETTE Nexus Westend Mall,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:6f90e8a5-865f-4853-bd3f-dca03590e5c8,OM Electronics & Communiction,Pimple Gurav,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:fff07f17-717b-4bcd-a4d6-05658b64a363,Ora Regenesis Spa,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:a42320d2-0140-473a-8686-5a24ff42a332,P N Gadgil and Sons,Aundh,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:4f8ad02b-1fa5-4764-84ed-ac6e2a5e2afb,Phi Audiocom,Dapodi,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:b305130c-b445-4119-9f66-1ec9d5b6806d,Prakash Optic,Pimple Saudagar,85.0,Y,Y,N,N,N,N,N,N,N,not_reviewed,not_reviewed,3
+overture:ae88ddf0-339f-4b6b-b29c-a3b223668d31,Radix Dies & Moulds,Dapodi,85.0,Y,N,N,N,N,N,N,N,N,not_reviewed,not_reviewed,0

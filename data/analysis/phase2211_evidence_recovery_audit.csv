@@ -1,0 +1,39 @@
+source_record_id,field_verified,evidence_url,source_type,confidence,original_count,unique_count,duplicates_removed,is_conflicting,in_canonical_set,retained,notes_snippet
+overture:0a368e4b-2a95-4004-b256-3c2530ec8061,website,http://www.yogelectroprocess.com/,first_party_website,low,10,1,9,0,N,Y,Website http://www.yogelectroprocess.com/ could not be accessed: http_403. Not t
+overture:0a368e4b-2a95-4004-b256-3c2530ec8061,identity,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,Identity from Overture source record: Yog Electro Process Private Limited (Unmap
+overture:0a368e4b-2a95-4004-b256-3c2530ec8061,address,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,"Address from Overture source record: G, 63/8, MIDC Chakan,Phase III."
+overture:0a368e4b-2a95-4004-b256-3c2530ec8061,contact,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,"Contact from Overture source record: phone=+919371015550, email=support@yogelect"
+overture:1f83bb1a-2bb5-43b9-9f92-e0932f717a0a,identity,data/businesses.db (Overture import),source_data,low,10,1,9,0,Y,Y,Identity from Overture source record: Vijay Sales (Electronics shops).
+overture:1f83bb1a-2bb5-43b9-9f92-e0932f717a0a,address,data/businesses.db (Overture import),source_data,low,10,1,9,0,Y,Y,"Address from Overture source record: Plot No 24/25/26, Ground Floor T Block, Ind"
+overture:1f83bb1a-2bb5-43b9-9f92-e0932f717a0a,contact,data/businesses.db (Overture import),source_data,low,10,1,9,0,Y,Y,"Contact from Overture source record: phone=+912063109600, email=None."
+overture:217f0d42-b045-4958-b0d5-c1e049694c6a,website,http://www.phoenixmicrosystems.co.in/,first_party_website,low,10,1,9,0,N,Y,Website http://www.phoenixmicrosystems.co.in/ could not be accessed: fetch_faile
+overture:217f0d42-b045-4958-b0d5-c1e049694c6a,identity,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,Identity from Overture source record: Phoenix Microsystems (Unmapped).
+overture:217f0d42-b045-4958-b0d5-c1e049694c6a,address,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,"Address from Overture source record: Gat No. 1532, Sonawane Wasti, Chikhali, Pun"
+overture:217f0d42-b045-4958-b0d5-c1e049694c6a,contact,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,"Contact from Overture source record: phone=+919130322864, email=info@phoenixmicr"
+overture:5dad5daf-f5f5-4068-a389-706f89558252,website,http://www.abrasales.in/,first_party_website,high,10,1,9,0,N,Y,Website http://www.abrasales.in/ inspected. Status: 200. No viewport meta tag de
+overture:5dad5daf-f5f5-4068-a389-706f89558252,identity,http://www.abrasales.in/,first_party_website,medium,10,1,9,0,N,Y,Website http://www.abrasales.in/ is accessible and listed in Overture source rec
+overture:5dad5daf-f5f5-4068-a389-706f89558252,identity,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,Identity from Overture source record: Abra Sales (Unmapped).
+overture:5dad5daf-f5f5-4068-a389-706f89558252,address,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,"Address from Overture source record: T-96/1, Pimpri-Bhosari Road, Midc, Bhosari."
+overture:5dad5daf-f5f5-4068-a389-706f89558252,contact,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,"Contact from Overture source record: phone=+918459975991, email=None."
+overture:6414a846-2d53-43c9-9d94-e9037f035e02,website,http://www.sharayutoyota.com/,first_party_website,high,10,1,9,0,N,Y,Website http://www.sharayutoyota.com/ inspected. Status: 200. No viewport meta t
+overture:6414a846-2d53-43c9-9d94-e9037f035e02,identity,http://www.sharayutoyota.com/,first_party_website,medium,10,1,9,0,N,Y,Website http://www.sharayutoyota.com/ is accessible and listed in Overture sourc
+overture:6414a846-2d53-43c9-9d94-e9037f035e02,identity,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,Identity from Overture source record: Sharayu Toyota (Unmapped).
+overture:6414a846-2d53-43c9-9d94-e9037f035e02,address,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,"Address from Overture source record: YM Motors Pvt. Ltd., Plot No. T27 , Bhosari"
+overture:6414a846-2d53-43c9-9d94-e9037f035e02,contact,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,"Contact from Overture source record: phone=+912040764046, email=gautam.p@sharayu"
+overture:8595d62b-7a29-41a7-8cde-2274e09cecb9,website,http://www.janaushadhi.gov.in/,first_party_website,high,10,1,9,0,N,Y,Website http://www.janaushadhi.gov.in/ inspected. Status: 200. No viewport meta 
+overture:8595d62b-7a29-41a7-8cde-2274e09cecb9,identity,http://www.janaushadhi.gov.in/,first_party_website,medium,10,1,9,0,N,Y,Website http://www.janaushadhi.gov.in/ is accessible and listed in Overture sour
+overture:8595d62b-7a29-41a7-8cde-2274e09cecb9,identity,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,Identity from Overture source record: Pradhanmantri Bharatiya Jan Aushadhi Kendr
+overture:8595d62b-7a29-41a7-8cde-2274e09cecb9,address,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,"Address from Overture source record: Telco Road, Near IDBI ATM, Landewadi, Bhosa"
+overture:8595d62b-7a29-41a7-8cde-2274e09cecb9,contact,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,"Contact from Overture source record: phone=+918668868418, email=janaushadhi@rbco"
+overture:a8293dcc-a2e8-4996-b25e-36d35a865de3,identity,data/businesses.db (Overture import),source_data,low,10,1,9,0,Y,Y,Identity from Overture source record: Zunzunwala dental clinic (Unmapped).
+overture:a8293dcc-a2e8-4996-b25e-36d35a865de3,address,data/businesses.db (Overture import),source_data,low,10,1,9,0,Y,Y,"Address from Overture source record: Sai chouk ,pimpri, pune ."
+overture:a8293dcc-a2e8-4996-b25e-36d35a865de3,contact,data/businesses.db (Overture import),source_data,low,10,1,9,0,Y,Y,"Contact from Overture source record: phone=+918668813449, email=drzunzunwalasdc@"
+overture:b242877f-230e-4298-938e-bbeb2a102d25,identity,data/businesses.db (Overture import),source_data,low,10,1,9,0,Y,Y,Identity from Overture source record: BAYA Computers (Electronics shops).
+overture:b242877f-230e-4298-938e-bbeb2a102d25,address,data/businesses.db (Overture import),source_data,low,10,1,9,0,Y,Y,"Address from Overture source record: Shop No. A-25, BAYA Computers, Near, Sai Ch"
+overture:b242877f-230e-4298-938e-bbeb2a102d25,contact,data/businesses.db (Overture import),source_data,low,10,1,9,0,Y,Y,"Contact from Overture source record: phone=+919405630681, email=bayacomputersaga"
+overture:b993261d-67b5-4d24-a9fe-7c01d1c0a1f6,identity,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,Identity from Overture source record: Waghole Engineering Projects (Unmapped).
+overture:b993261d-67b5-4d24-a9fe-7c01d1c0a1f6,address,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,Address from Overture source record: J-167.
+overture:b993261d-67b5-4d24-a9fe-7c01d1c0a1f6,contact,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,"Contact from Overture source record: phone=+919766915151, email=wagholeengg@redi"
+overture:d5a0e80d-506b-424a-8100-41e852f8e463,identity,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,Identity from Overture source record: Yash Enterprises (Unmapped).
+overture:d5a0e80d-506b-424a-8100-41e852f8e463,address,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,Address from Overture source record: Plot 88 Sector 10 Bhosari MIDC Pune.
+overture:d5a0e80d-506b-424a-8100-41e852f8e463,contact,data/businesses.db (Overture import),source_data,low,10,1,9,0,N,Y,"Contact from Overture source record: phone=None, email=mangeshbhosale_ne@yahoo.c"
