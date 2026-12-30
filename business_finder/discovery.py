@@ -453,6 +453,42 @@ class GooglePlacesSource(BaseProvider):
             self.api.cost_estimate_usd += self._estimate_call_cost_usd()
         return result
 
+    def place_details(
+        self, place_id: str, field_mask: Optional[str] = None
+    ) -> Optional[dict]:
+        """Fetch Place Details for a single Place ID using Places API (New).
+
+        Uses a GET request to https://places.googleapis.com/v1/places/{PLACE_ID}.
+        Reuses the same authenticated client and request counter. No second
+        client is created.
+
+        Returns the parsed JSON dict, or None on failure/unavailability.
+        """
+        if not self.is_available():
+            logger.info("[Google Places] Not available for Place Details: %s", place_id)
+            return None
+
+        default_mask = (
+            "displayName,formattedAddress,location,rating,userRatingCount,types,"
+            "nationalPhoneNumber,internationalPhoneNumber,websiteUri,"
+            "currentOpeningHours,regularOpeningHours,priceLevel,businessStatus,"
+            "utcOffsetMinutes"
+        )
+        mask = field_mask or default_mask
+
+        url = f"{self.api.base_url}/{place_id}"
+        headers = {
+            "X-Goog-Api-Key": self.api.api_key,
+            "X-Goog-FieldMask": mask,
+        }
+
+        result = self._fetch_json(url, headers=headers, method="GET")
+        if isinstance(result, dict):
+            self.api.requests_made_today += 1
+            # Place Details with Atmosphere fields cost more per call.
+            self.api.cost_estimate_usd += 0.02  # conservative estimate
+        return result
+
     @staticmethod
     def _estimate_call_cost_usd() -> float:
         """Estimated cost per Places API (New) Text/Nearby Search call.
